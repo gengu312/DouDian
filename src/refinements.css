@@ -14,6 +14,25 @@
 .deposit-line{gap:12px}.deposit-line>div{line-height:1.8}.deposit-bottom{flex-wrap:wrap}.deposit-bottom p{min-width:150px}
 .right-finance{display:flex;flex-wrap:wrap;gap:18px 14px}.right-finance>div{min-width:65px}
 .topbar{gap:14px}.top-spacer{min-width:0}.header-search{min-width:100px;flex-shrink:1}.header-tools,.profile-wrap,.brand{flex-shrink:0}
+.top-links button{border:0;background:transparent;padding:8px 0;color:#252a32;white-space:nowrap;font-size:inherit;transition:color .15s}
+.top-links button:hover,.top-links button.active,.header-tool:hover,.header-tool.active{color:#2467d9}
+.header-tools{align-items:stretch}
+.header-tool-wrap{position:relative;display:flex;align-items:center}
+.header-tool{border:0;background:transparent;display:flex;align-items:center;flex-direction:column;gap:1px;white-space:nowrap;color:#444b58;padding:5px 0;min-width:43px;transition:color .15s}
+.header-tool svg{font-size:17px}.header-tool small{font-size:10px}
+.top-mega{position:absolute;top:100%;left:0;width:100%;background:#fff;box-shadow:0 12px 22px #20345612;z-index:25;padding:18px 2.1% 20px}
+.top-mega-inner{margin-left:17%;margin-right:5%;display:flex;justify-content:center;gap:12px}
+.top-mega button{flex:1;max-width:330px;min-width:0;text-align:left;border:0;background:transparent;padding:8px 12px;color:#30343a}
+.top-mega button strong,.top-mega button small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-mega button strong{font-size:14px;font-weight:500;margin-bottom:7px}.top-mega button small{font-size:12px;color:#a3a8af}
+.top-mega button:hover strong{color:#2467d9}.top-mega button:hover small{color:#727f94}
+.tool-popover{position:absolute;top:100%;right:-30px;background:#fff;border:1px solid #ebedf1;border-radius:8px;box-shadow:0 8px 20px #22324b20;z-index:27;color:#30343a}
+.download-popover{display:flex;width:378px;padding:14px 13px;gap:14px;text-align:center}
+.download-column{width:50%;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px}.download-column strong{font-size:13px;font-weight:500;white-space:nowrap}.download-column>small,.download-tile small{font-size:11px;color:#858b94}
+.download-tile{background:#f8f9fb;border-radius:10px;width:100%;min-height:150px;padding:17px 6px 10px;display:flex;align-items:center;flex-direction:column;gap:8px}.download-tile span{white-space:nowrap}.download-app-icon{font-size:57px;color:#141b2c;margin-bottom:7px}.download-app-icon.blue{color:#2470ec}.download-tile button{border:0;background:transparent;color:#2467d9;padding:0}
+.admission-popover{display:grid;grid-template-columns:repeat(4,1fr);width:min(700px,calc(100vw - 24px));padding:16px 10px;right:0;text-align:center}
+.admission-popover>div{padding:0 13px;border-right:1px solid #eef0f3}.admission-popover>div:last-child{border:0}.admission-popover strong{font-size:13px;font-weight:500}.admission-popover p{color:#999;font-size:11px;line-height:1.55;min-height:39px;margin:7px 0 11px}.admission-popover button{border:1px solid #d4e1f6;border-radius:5px;background:#fff;color:#2467d9;padding:5px 14px;font-size:11px}.admission-popover button:hover{background:#f1f6ff}
+.publish-popover{width:200px;right:-36px;padding:8px 0}.publish-popover button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:69px;border:0;border-bottom:1px solid #f1f2f4;background:#fff;text-align:left;padding:11px 12px;color:#222}.publish-popover button:last-child{border:0}.publish-popover button:hover{background:#f6f9ff}.publish-popover button span{display:flex;flex-direction:column;gap:5px}.publish-popover strong{font-size:13px;font-weight:600}.publish-popover small{font-size:11px;color:#9aa0aa}.publish-popover svg{font-size:30px;color:#8eb7f5}
 .profile-wrap{position:relative;align-self:stretch;display:flex;align-items:center}
 .shop-profile{border:0;border-left:1px solid #dbe3f2;background:transparent;align-items:center;text-align:left;padding:0 0 0 14px;color:#252a32}
 .avatar{object-fit:cover;background:#fff;width:36px;height:36px;flex-shrink:0}
@@ -26,5 +45,5 @@
 .modal{max-height:calc(100dvh - 48px);max-width:calc(100vw - 40px);overflow:auto}.overlay{padding:24px}.modal h3{padding-right:26px}.modal-foot{flex-wrap:wrap}
 button:focus-visible,a:focus-visible{outline:2px solid #80aaff;outline-offset:3px}
 @media(max-width:1420px){.topbar{gap:10px;padding:0 20px}.top-links{gap:10px}.header-tools{gap:9px}.header-search{display:none}.feature-heading small{display:block;white-space:normal}.feature-card{padding:16px}.balance-top{gap:10px}.account-count{padding-left:10px}.deposit-filters{grid-template-columns:1fr 1fr}.deposit-filters label:first-child{grid-column:1/-1}.deposit-filters label:first-child input{max-width:230px}}
-@media(max-width:1100px){.account-grid{grid-template-columns:1fr}.account-cards{grid-template-columns:1fr}.top-links{gap:8px}.home-card-row{grid-template-columns:1fr}.profile-popover{width:310px}.sub-actions{flex-wrap:wrap}}
+@media(max-width:1100px){.account-grid{grid-template-columns:1fr}.account-cards{grid-template-columns:1fr}.top-links{gap:8px}.top-links button:nth-child(n+4),.header-tool-wrap:nth-child(n+3){display:none}.home-card-row{grid-template-columns:1fr}.profile-popover{width:310px}.sub-actions{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
