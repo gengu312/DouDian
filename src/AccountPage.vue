@@ -7,16 +7,16 @@ import { demo, money } from './demo'
 const router = useRouter()
 const dialog = ref('')
 const dialogText: Record<string, string> = {
-  '余额明细': '账户余额由可提现金额、售后预留金额与已冻结金额组成。此处为演示数据。',
-  '提现记录': '暂无新的提现申请。当前内容仅供演示。',
+  '余额明细': '账户余额由可提现金额、售后预留金额与已冻结金额组成。',
+  '提现记录': '暂无新的提现申请。',
   '预留明细': '售后预留金额将在满足结算条件后释放。',
   '冻结记录': '冻结记录及原因以平台实际数据为准。',
-  '待结算明细': '待结算货款会在模拟的结算账期后转入账户余额。',
-  '绑卡详情': '此演示站不会采集或保存银行卡信息。',
-  '代扣授权': '此演示站不会发起真实代扣授权。',
+  '待结算明细': '待结算货款会在结算账期后转入账户余额。',
+  '绑卡详情': '暂未绑定银行卡。',
+  '代扣授权': '暂无代扣授权记录。',
   '止提记录': '暂无记录。',
-  '账户历史余额': '历史余额以演示数据展示。',
-  '常见问题': '本页仅演示账户中心的常见问题入口。',
+  '账户历史余额': '暂无历史余额记录。',
+  '常见问题': '请前往帮助中心查看账户结算与提现规则。',
 }
 const open = (name: string) => { dialog.value = name }
 </script>
@@ -43,8 +43,8 @@ const open = (name: string) => { dialog.value = name }
   <section class="account-cards">
     <div class="panel feature-card"><div class="feature-heading"><span>保证金账户</span><small>用于保障商家日常经营及消费者售后体验</small></div><div class="deposit-stats"><div><small>基础保证金 ⓘ</small><b>{{ money(demo.basicDeposit) }}</b></div><div><small>体验保证金 ⓘ</small><b>{{ money(demo.experienceDeposit) }}</b></div><button class="btn" @click="router.push('/page/deposit')">详情</button></div><p class="muted tiny">若余额不足，平台将自动划扣货款进行充值</p></div>
     <div class="panel feature-card"><div class="feature-heading"><span>抖店钱包</span><small>用于物流、小额打款费用抵扣</small></div><small>账户余额</small><strong>¥—</strong><button class="btn float-btn" @click="open('抖店钱包')">去开通</button><p class="muted tiny">多种方式充值和提现，不收取手续费</p></div>
-    <div class="panel feature-card"><div class="feature-heading"><span>抖店生意贷</span><small>抖音集团旗下贷款服务</small></div><small>可借额度</small><strong>¥10,027</strong><button class="btn float-btn" @click="open('抖店生意贷')">去借款</button><p class="muted tiny">贷款信息仅为演示展示</p></div>
+    <div class="panel feature-card"><div class="feature-heading"><span>抖店生意贷</span><small>抖音集团旗下贷款服务</small></div><small>可借额度</small><strong>¥10,027</strong><button class="btn float-btn" @click="open('抖店生意贷')">去借款</button><p class="muted tiny">额度以申请审核结果为准</p></div>
   </section>
   <section class="panel faq"><h3><Icon icon="solar:question-circle-bold" /> 常见问题</h3><div><button v-for="q in ['营业执照注销之后提现规则是什么？', '主体变更后，旧主体的钱怎么提现？', '对公账户无法使用，货款怎么提现？', '没有对公账户，可以提到法人卡吗？', '提现收不到验证码，怎么办？', '提现成功但没到账，怎么办？']" :key="q" @click="open('常见问题')">•　{{ q }}</button></div></section>
-  <div v-if="dialog" class="overlay" @click.self="dialog = ''"><div class="modal small-modal"><button class="close" aria-label="关闭" @click="dialog = ''">×</button><h3>{{ dialog }}</h3><p>{{ dialogText[dialog] || '此功能仅作演示，不会连接真实账户或发起交易。' }}</p><div class="modal-foot"><button class="btn primary" @click="dialog = ''">我知道了</button></div></div></div>
+  <div v-if="dialog" class="overlay" @click.self="dialog = ''"><div class="modal small-modal"><button class="close" aria-label="关闭" @click="dialog = ''">×</button><h3>{{ dialog }}</h3><p>{{ dialogText[dialog] || '暂未开通，请先完成账户资料。' }}</p><div class="modal-foot"><button class="btn primary" @click="dialog = ''">我知道了</button></div></div></div>
 </template>

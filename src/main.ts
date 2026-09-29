@@ -3,6 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import App from './App.vue'
 import './icons'
 import './style.css'
+import './refinements.css'
 
 
 const router = createRouter({
