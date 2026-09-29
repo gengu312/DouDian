@@ -36,3 +36,11 @@ test('连续小数充值按分累加', async () => {
   recharge('experience', 0.2)
   assert.equal(demo.experienceDeposit, 0.3)
 })
+
+test('设置输入清空归零、非法值保留原金额、金额统一两位小数', async () => {
+  const { normalizeBalance } = await load()
+  assert.equal(normalizeBalance('', 100), 0)
+  assert.equal(normalizeBalance('-1', 100), 100)
+  assert.equal(normalizeBalance('abc', 100), 100)
+  assert.equal(normalizeBalance('12.345', 100), 12.35)
+})
