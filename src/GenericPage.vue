@@ -43,7 +43,7 @@ const sampleRows = computed(() => ({
   用户: [['李**', '商品详情页', '2', '2026-09-29', '活跃'], ['王**', '直播间', '1', '2026-09-28', '活跃']],
   经营: [['搜索曝光人数', '1,268', '2026-09-29', '正常', '可查看'], ['商品点击人数', '356', '2026-09-29', '正常', '可查看']],
 })[section.value])
-const rows = computed(() => sampleRows.value.filter(row => (!searched.value || row.join(' ').includes(searched.value)) && (status.value === '全部' || row[4] === status.value)))
+const rows = computed(() => sampleRows.value.filter(row => (!searched.value || row.join(' ').includes(searched.value)) && (status.value === '全部' || row[4] === status.value) && (props.page.id !== 'products' || row[4] === (tab.value || props.page.tabs?.[0]))))
 const cards = computed(() => {
   if (section.value === '店铺') return ['店铺信息管理', '资质信息管理', '资金相关', '账号管理', '其他配置', '经营设置']
   if (section.value === '营销') return ['活动广场', '优惠券', '单品直降', '营销管理', '热门活动', '推广建议']

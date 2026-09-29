@@ -36,14 +36,22 @@ const defaults: DemoState = {
 const key = 'doudian-demo-state-v1'
 let saved: Partial<DemoState> = {}
 try { saved = JSON.parse(localStorage.getItem(key) || '{}') as Partial<DemoState> } catch { /* invalid local demo data */ }
-export const demo = reactive<DemoState>({ ...defaults, ...saved, transactions: Array.isArray(saved.transactions) ? saved.transactions : defaults.transactions })
+export const balanceFields = ['accountBalance', 'pendingBalance', 'frozenBalance', 'reservedBalance', 'basicDeposit', 'experienceDeposit'] as const
+export function normalizeBalance(value: unknown, fallback = 0): number {
+  const number = typeof value === 'number' || typeof value === 'string' ? Number(value) : NaN
+  return Number.isFinite(number) && number >= 0 && number <= Number.MAX_SAFE_INTEGER / 100 ? Math.round(number * 100) / 100 : fallback
+}
+const initial = structuredClone(defaults)
+for (const field of balanceFields) initial[field] = normalizeBalance(saved?.[field], defaults[field])
+if (Array.isArray(saved?.transactions)) initial.transactions = saved.transactions
+export const demo = reactive<DemoState>(initial)
 watch(demo, value => localStorage.setItem(key, JSON.stringify(value)), { deep: true })
 
 export const money = (value: number) => '¥' + value.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 export function recharge(account: Transaction['account'], amount: number) {
-  if (account === 'basic') demo.basicDeposit += amount
-  else demo.experienceDeposit += amount
+  const field = account === 'basic' ? 'basicDeposit' : 'experienceDeposit'
+  demo[field] = (Math.round(normalizeBalance(demo[field]) * 100) + Math.round(amount * 100)) / 100
   demo.transactions.unshift({
     id: `${account === 'basic' ? 'B' : 'E'}${Date.now()}`,
     date: new Date().toLocaleString('sv-SE', { hour12: false }),
