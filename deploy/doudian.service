@@ -1,0 +1,18 @@
+[Unit]
+Description=DouDian static frontend
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/doudian
+ExecStart=/usr/bin/python3 /opt/doudian/deploy/serve.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
