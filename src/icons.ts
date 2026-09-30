@@ -28,8 +28,16 @@ import users from '@iconify-icons/solar/users-group-rounded-linear'
 import verified from '@iconify-icons/solar/verified-check-bold'
 import wallet from '@iconify-icons/solar/wallet-linear'
 import widget from '@iconify-icons/solar/widget-2-linear'
+import publishBag from '@iconify-icons/solar/bag-4-bold-duotone'
+import publishVideo from '@iconify-icons/solar/videocamera-record-bold-duotone'
+import publishGallery from '@iconify-icons/solar/gallery-bold-duotone'
+import publishBox from '@iconify-icons/solar/box-bold-duotone'
 
 const icons = {
+  'solar:bag-4-bold-duotone': publishBag,
+  'solar:videocamera-record-bold-duotone': publishVideo,
+  'solar:gallery-bold-duotone': publishGallery,
+  'solar:box-bold-duotone': publishBox,
   'simple-icons:tiktok': tiktok,
   'solar:add-circle-linear': addCircle,
   'solar:alt-arrow-down-linear': arrowDown,
