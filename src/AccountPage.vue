@@ -37,7 +37,7 @@ const open = (name: string) => { dialog.value = name }
           <div><span class="muted">已冻结金额 ⓘ</span><b>{{ money(demo.frozenBalance) }}</b><button class="btn" @click="open('冻结记录')">冻结记录</button></div>
         </div>
       </div>
-      <div class="pending-card"><span class="muted">待结算金额 ⓘ</span><strong>{{ money(demo.pendingBalance) }}</strong><div class="settle-line">您的店铺货款结算账期为 <b>21</b> 天 ›</div><p class="tiny muted">如想查询经营类目费率，可点击 <button class="text-link" @click="open('待结算明细')">类目费率查询</button></p><button class="btn" @click="open('待结算明细')">明细</button></div>
+      <div class="pending-card"><span class="muted">待结算金额 ⓘ</span><strong>{{ money(demo.pendingBalance) }}</strong><div class="settle-line">您的店铺货款结算账期为 <b>45</b> 天 ›</div><p class="tiny muted">如想查询经营类目费率，可点击 <button class="text-link" @click="open('待结算明细')">类目费率查询</button></p><button class="btn" @click="open('待结算明细')">明细</button></div>
     </div>
   </section>
   <section class="account-cards">
