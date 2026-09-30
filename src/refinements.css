@@ -1,4 +1,8 @@
 /* Account header: keep the label, amount and details in separate flow rows. */
+.sidebar-footer{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0}
+.sidebar-settings{width:28px;height:28px;padding:0;border:0;border-radius:5px;background:transparent;color:#9aa4b2;display:grid;place-items:center;flex-shrink:0}
+.sidebar-settings svg{font-size:15px}.sidebar-settings:hover{color:#667489;background:#edf2f9}
+.compact .sidebar-footer{flex-direction:column;gap:2px}
 .balance-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:0 2px 10px;min-height:72px}
 .balance-top>span.muted{position:static;flex-basis:100%;font-size:12px}
 .balance-top>button.muted{position:static;display:inline-flex;flex:none;font-size:12px}
