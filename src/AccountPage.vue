@@ -41,7 +41,7 @@ const open = (name: string) => { dialog.value = name }
     </div>
   </section>
   <section class="account-cards">
-    <div class="panel feature-card"><div class="feature-heading"><span>保证金账户</span><small>用于保障商家日常经营及消费者售后体验</small></div><div class="deposit-stats"><div><small>基础保证金 ⓘ</small><b>{{ money(demo.basicDeposit) }}</b></div><div><small>体验保证金 ⓘ</small><b>{{ money(demo.experienceDeposit) }}</b></div><button class="btn" @click="router.push('/page/deposit')">详情</button></div><p class="muted tiny">若余额不足，平台将自动划扣货款进行充值</p></div>
+    <div class="panel feature-card"><div class="feature-heading"><span>保证金账户</span><small>用于保障商家日常经营及消费者售后体验</small></div><div class="deposit-stats"><div><small>基础保证金 ⓘ</small><b>{{ money(demo.basicDeposit) }}</b></div><div><small>体验保证金 ⓘ</small><b>{{ money(demo.experienceDeposit) }}</b></div><button class="btn" @click="router.push('/page/deposit')">详情</button></div></div>
     <div class="panel feature-card"><div class="feature-heading"><span>抖店钱包</span><small>用于物流、小额打款费用抵扣</small></div><small>账户余额</small><strong>¥—</strong><button class="btn float-btn" @click="open('抖店钱包')">去开通</button><p class="muted tiny">多种方式充值和提现，不收取手续费</p></div>
     <div class="panel feature-card"><div class="feature-heading"><span>抖店生意贷</span><small>抖音集团旗下贷款服务</small></div><small>可借额度</small><strong>¥10,027</strong><button class="btn float-btn" @click="open('抖店生意贷')">去借款</button><p class="muted tiny">额度以申请审核结果为准</p></div>
   </section>
