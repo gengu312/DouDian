@@ -8,7 +8,7 @@ import './refinements.css'
 
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', component: App },
     { path: '/page/:id', component: App },
